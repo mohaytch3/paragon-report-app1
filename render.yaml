@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: paragon-report-generator
+    runtime: python
+    buildCommand: |
+      pip install -r requirements.txt
+      apt-get install -y libreoffice libreoffice-writer 2>/dev/null || true
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 300
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
